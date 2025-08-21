@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Store - Discover Apps & Games</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121828; /* Dark blue-gray background */
+            -ms-overflow-style: none; /* for Internet Explorer, Edge */
+            scrollbar-width: none; /* for Firefox */
+        }
+        body::-webkit-scrollbar {
+            display: none; /* for Chrome, Safari, and Opera */
+        }
+        .carousel::-webkit-scrollbar {
+            height: 6px;
+        }
+        .carousel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .carousel::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 10px;
+        }
+        .carousel::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-content::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <header class="bg-[#1e293b] pt-6 pb-2 px-4 shadow-lg fixed top-0 w-full z-20">
+        <div class="container mx-auto max-w-7xl flex items-center justify-between">
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <h1 class="text-2xl font-bold text-green-500">App Store</h1>
+                <div class="hidden md:flex items-center space-x-6 text-gray-400" id="top-menu">
+                    <button class="top-menu-btn text-green-500 font-semibold" data-section="for-you">For you</button>
+                    <button class="top-menu-btn hover:text-white" data-section="top-charts">Top charts</button>
+                    <button class="top-menu-btn hover:text-white" data-section="children">Children</button>
+                    <button class="top-menu-btn hover:text-white" data-section="categories">Categories</button>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <i data-lucide="bell" class="w-6 h-6 text-gray-400 hover:text-white cursor-pointer"></i>
+                <img src="https://placehold.co/40x40/6366f1/ffffff?text=U" alt="User Profile" class="rounded-full cursor-pointer">
+            </div>
+        </div>
+        <div class="md:hidden flex items-center justify-between mt-4 px-2" id="top-menu-mobile">
+            <button class="top-menu-btn text-green-500 font-semibold text-sm" data-section="for-you">For you</button>
+            <button class="top-menu-btn hover:text-white text-sm" data-section="top-charts">Top charts</button>
+            <button class="top-menu-btn hover:text-white text-sm" data-section="children">Children</button>
+            <button class="top-menu-btn hover:text-white text-sm" data-section="categories">Categories</button>
+        </div>
+    </header>
+
+    <main class="pt-[100px] pb-24 px-4 sm:px-6 lg:px-8">
+        <div class="container mx-auto max-w-7xl space-y-12">
+            <section id="featured-section" class="bg-gray-800 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 shadow-xl">
+                </section>
+
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold">Suggested for you</h2>
+                    <i data-lucide="ellipsis" class="w-6 h-6 text-gray-400"></i>
+                </div>
+                <div id="suggested-apps" class="space-y-6">
+                    </div>
+            </section>
+
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold">Government apps & citizen services</h2>
+                    <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 cursor-pointer"></i>
+                </div>
+                <div id="government-apps" class="space-y-6">
+                    </div>
+            </section>
+        </div>
+    </main>
+    
+    <div id="app-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center transition-opacity duration-300">
+        <div id="modal-container" class="bg-[#1e293b] w-full max-w-4xl h-[90vh] rounded-3xl shadow-lg flex flex-col transform scale-95 transition-transform duration-300 relative">
+            <button id="close-modal" class="absolute -top-4 -right-4 bg-gray-700 text-white rounded-full p-2 z-10 hover:bg-gray-600">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div id="modal-content-wrapper" class="modal-content overflow-y-auto p-6 md:p-8">
+                </div>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 w-full bg-[#1e293b] border-t border-gray-700 shadow-lg z-20">
+        <div class="container mx-auto max-w-7xl h-16 flex justify-around items-center text-gray-400" id="bottom-nav">
+            <button class="nav-btn flex flex-col items-center justify-center space-y-1 text-white" data-section="games">
+                <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                <span class="text-xs font-medium">Games</span>
+            </button>
+            <button class="nav-btn flex flex-col items-center justify-center space-y-1 text-green-500" data-section="apps">
+                <i data-lucide="layout-grid" class="w-6 h-6"></i>
+                <span class="text-xs font-medium">Apps</span>
+            </button>
+            <button class="nav-btn flex flex-col items-center justify-center space-y-1 hover:text-white" data-section="search">
+                <i data-lucide="search" class="w-6 h-6"></i>
+                <span class="text-xs font-medium">Search</span>
+            </button>
+            <button class="nav-btn flex flex-col items-center justify-center space-y-1 hover:text-white" data-section="offers">
+                <i data-lucide="tag" class="w-6 h-6"></i>
+                <span class="text-xs font-medium">Offers</span>
+            </button>
+            <button class="nav-btn flex flex-col items-center justify-center space-y-1 hover:text-white" data-section="books">
+                <i data-lucide="book-text" class="w-6 h-6"></i>
+                <span class="text-xs font-medium">Books</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- USER PROFILE POPUP ---
+            function showUserPopup() {
+                // Remove any existing popup
+                const oldPopup = document.getElementById('user-popup');
+                if (oldPopup) oldPopup.remove();
+                // Create popup
+                const popup = document.createElement('div');
+                popup.id = 'user-popup';
+                popup.className = 'fixed top-20 right-8 z-50 bg-[#1e293b] text-white rounded-2xl shadow-2xl w-80 px-6 py-6';
+                popup.innerHTML = `
+                    <div class='flex items-center gap-4 mb-4'>
+                        <img src='https://placehold.co/48x48/6366f1/ffffff?text=U' class='rounded-full border-2 border-green-500'>
+                        <div>
+                            <div class='font-bold text-lg'>Nikhil</div>
+                            <div class='text-sm text-gray-400'>nikhil@gmail.com</div>
+                        </div>
+                    </div>
+                    <button id='add-account-btn' class='w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 rounded-lg mb-2'>Add another account</button>
+                    <button id='sign-out-btn' class='w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded-lg mb-2'>Sign out</button>
+                    <button id='settings-btn' class='w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 rounded-lg'>Settings</button>
+                    <span class='absolute top-2 right-4 cursor-pointer text-gray-400 hover:text-white text-xl' id='close-user-popup'>&times;</span>
+                `;
+                document.body.appendChild(popup);
+                document.getElementById('close-user-popup').onclick = () => popup.remove();
+                document.getElementById('add-account-btn').onclick = () => {
+                    alert('Add account feature coming soon!');
+                };
+                document.getElementById('sign-out-btn').onclick = () => {
+                    alert('Signed out!');
+                    popup.remove();
+                };
+                document.getElementById('settings-btn').onclick = () => {
+                    alert('Settings feature coming soon!');
+                };
+            }
+            // --- NOTIFICATION POPUP ---
+            function showBellPopup() {
+                const oldPopup = document.getElementById('bell-popup');
+                if (oldPopup) oldPopup.remove();
+                const popup = document.createElement('div');
+                popup.id = 'bell-popup';
+                popup.className = 'fixed top-20 right-32 z-50 bg-[#1e293b] text-white rounded-2xl shadow-2xl w-80 px-6 py-6';
+                popup.innerHTML = `
+                    <div class='font-bold text-lg mb-2'>Notifications</div>
+                    <ul class='space-y-2 mb-4'>
+                        <li class='text-sm'>Welcome to the App Store!</li>
+                        <li class='text-sm'>Your apps are up to date.</li>
+                        <li class='text-sm'>New games added: Subway Surfers, Candy Crush Saga, Ludo King.</li>
+                    </ul>
+                    <span class='absolute top-2 right-4 cursor-pointer text-gray-400 hover:text-white text-xl' id='close-bell-popup'>&times;</span>
+                `;
+                document.body.appendChild(popup);
+                document.getElementById('close-bell-popup').onclick = () => popup.remove();
+            }
+            // --- MOCK APP DATA ---
+            const apps = [
+                {
+                    id: 1,
+                    title: 'CastFox - AI Podcast Agent',
+                    developer: 'Castbox.FM - Radio & Podcast & Audio',
+                    category: 'Audio',
+                    rating: 4.0,
+                    downloads: '1M+',
+                    age: '3+',
+                    iconUrl: 'https://placehold.co/100x100/1e293b/ffffff?text=🦊',
+                    bannerUrl: 'https://placehold.co/800x400/10b981/1f2937?text=How+to+listen+to+five+podcasts+in+five+minutes',
+                    description: 'Your personal AI podcast assistant. CastFox helps you discover, summarize, and manage your favorite podcasts with ease. "How to listen to five podcasts in five minutes."',
+                    isFeatured: true,
+                    isSuggested: false,
+                    isGovernment: false,
+                },
+                {
+                    id: 2,
+                    title: 'Blinkit: Grocery in 10 minutes',
+                    developer: 'Food & drink',
+                    category: 'Delivery',
+                    rating: 4.5,
+                    downloads: '50M+',
+                    age: '3+',
+                    iconUrl: 'https://placehold.co/100x100/ec4899/ffffff?text=B',
+                    description: 'Get your groceries delivered to your doorstep in just 10 minutes. Fast, reliable, and convenient. Explore a wide range of products from fresh produce to daily essentials.',
+                    isFeatured: false,
+                    isSuggested: true,
+                    isGovernment: false,
+                },
+                {
+                    id: 3,
+                    title: 'Groww Stocks, Mutual Fund, IPO',
+                    developer: 'Finance • Stock • Fund',
+                    category: 'Finance',
+                    rating: 4.7,
+                    downloads: '5M+',
+                    age: '12+',
+                    iconUrl: 'https://placehold.co/100x100/22c55e/ffffff?text=G',
+                    description: 'Invest in stocks, mutual funds, and IPOs with India\'s top-rated investment app. Easy, secure, and smart investing for everyone. Groww provides a seamless experience for beginners and experts alike.',
+                    isFeatured: false,
+                    isSuggested: true,
+                    isGovernment: false,
+                },
+                {
+                    id: 4,
+                    title: 'Instamart: 10 Mins Grocery App',
+                    developer: 'Food & drink • Delivery • Shopping',
+                    category: 'Delivery',
+                    rating: 4.6,
+                    downloads: '10M+',
+                    age: '3+',
+                    iconUrl: 'https://placehold.co/100x100/8b5cf6/ffffff?text=I',
+                    description: 'Instamart from Swiggy delivers groceries and essentials in 10 minutes. A super-fast grocery delivery service to meet your urgent needs.',
+                    isFeatured: false,
+                    isSuggested: true,
+                    isGovernment: false,
+                },
+                {
+                    id: 5,
+                    title: 'MyGov',
+                    developer: 'Government of India',
+                    category: 'Citizen Services',
+                    rating: 4.5,
+                    downloads: '10M+',
+                    age: '3+',
+                    iconUrl: 'https://placehold.co/100x100/f59e0b/ffffff?text=M',
+                    description: 'MyGov is the Government of India\'s innovative citizen engagement mobile application. It enables citizens to participate in various government initiatives and schemes.',
+                    isFeatured: false,
+                    isSuggested: false,
+                    isGovernment: true,
+                },
+                {
+                    id: 6,
+                    title: 'DigiLocker',
+                    developer: 'Ministry of Electronics & IT',
+                    category: 'Citizen Services',
+                    rating: 4.8,
+                    downloads: '50M+',
+                    age: '3+',
+                    iconUrl: 'https://placehold.co/100x100/3b82f6/ffffff?text=D',
+                    description: 'DigiLocker is a secure cloud-based platform for the storage, sharing, and verification of documents & certificates. It is a key initiative under the Digital India program.',
+                    isFeatured: false,
+                    isSuggested: false,
+                    isGovernment: true,
+                },
+                {
+                    id: 7,
+                    title: 'UMANG',
+                    developer: 'Ministry of Electronics & IT',
+                    category: 'Citizen Services',
+                    rating: 4.4,
+                    downloads: '10M+',
+                    age: '3+',
+                    iconUrl: 'https://placehold.co/100x100/ef4444/ffffff?text=U',
+                    description: 'UMANG (Unified Mobile Application for New-age Governance) is a single platform for all government services. It provides access to a large number of services from various government departments.',
+                    isFeatured: false,
+                    isSuggested: false,
+                    isGovernment: true,
+                }
+            ];
+
+            // --- DOM ELEMENTS ---
+            const featuredSection = document.getElementById('featured-section');
+            const suggestedAppsContainer = document.getElementById('suggested-apps');
+            const governmentAppsContainer = document.getElementById('government-apps');
+            const appModal = document.getElementById('app-modal');
+            const modalContainer = document.getElementById('modal-container');
+            const modalContentWrapper = document.getElementById('modal-content-wrapper');
+            const closeModalButton = document.getElementById('close-modal');
+
+            // --- RENDER FUNCTIONS ---
+            const createListCard = (app) => `
+                <div class="app-card flex items-center justify-between gap-4 p-4 rounded-xl cursor-pointer" data-app-id="${app.id}">
+                    <div class="flex items-center gap-4 flex-grow">
+                        <img src="${app.iconUrl}" alt="${app.title} Icon" class="w-14 h-14 rounded-xl flex-shrink-0">
+                        <div class="flex-grow min-w-0">
+                            <h3 class="font-semibold text-white truncate">${app.title}</h3>
+                            <p class="text-xs text-gray-400 truncate">${app.developer}</p>
+                            <div class="flex items-center text-xs text-gray-400">
+                                <span>${app.rating}</span>
+                                <i data-lucide="star" class="w-3 h-3 fill-current text-yellow-500 ml-1"></i>
+                                <span class="mx-1">•</span>
+                                <span>${app.downloads.replace('+', ' +')}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-4 rounded-full flex-shrink-0">Install</button>
+                </div>
+            `;
+
+            const populateFeaturedSection = (app) => {
+                featuredSection.innerHTML = `
+                    <div class="md:w-1/2">
+                        <p class="text-sm font-semibold text-gray-400 mb-2">Sponsored • Suggested for you</p>
+                        <h2 class="text-3xl font-bold text-white mb-2 leading-tight">${app.description.split('.')[0]}.</h2>
+                        <div class="flex items-center gap-4 mt-6">
+                            <img src="${app.iconUrl}" alt="${app.title} Icon" class="w-16 h-16 rounded-xl">
+                            <div>
+                                <h3 class="font-semibold text-white">${app.title}</h3>
+                                <p class="text-xs text-gray-400">${app.developer}</p>
+                                <div class="flex items-center text-sm mt-1">
+                                    <span class="text-green-500">${app.rating}</span>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current text-yellow-500 ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="app-card bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2 px-6 rounded-full mt-4" data-app-id="${app.id}">
+                            Install
+                        </button>
+                    </div>
+                    <div class="md:w-1/2 mt-6 md:mt-0">
+                        <img src="${app.bannerUrl}" alt="${app.title} Banner" class="rounded-xl w-full h-auto object-cover">
+                    </div>
+                `;
+            };
+
+            const populateModal = (app) => {
+                modalContentWrapper.innerHTML = `
+                    <div class="flex items-center gap-6">
+                        <img src="${app.iconUrl}" alt="${app.title} Icon" class="w-24 h-24 rounded-2xl flex-shrink-0">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white">${app.title}</h2>
+                            <p class="text-green-400 font-semibold">${app.developer}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-center border-y border-gray-700 py-4 my-6">
+                        <div>
+                            <div class="flex items-center justify-center font-bold text-lg">${app.rating} <i data-lucide="star" class="w-4 h-4 text-yellow-500 ml-1"></i></div>
+                            <div class="text-xs text-gray-400">Reviews</div>
+                        </div>
+                        <div class="border-x border-gray-700 px-8">
+                            <div class="font-bold text-lg">${app.downloads}</div>
+                            <div class="text-xs text-gray-400">Downloads</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-lg">${app.age}</div>
+                            <div class="text-xs text-gray-400">Age Rating</div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-full text-lg mb-6">Install</button>
+
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">About this app</h3>
+                        <p class="text-gray-300 whitespace-pre-line">${app.description}</p>
+                    </div>
+                `;
+                lucide.createIcons();
+            };
+
+            // --- EVENT HANDLERS ---
+            // Popup message utility
+            function showPopup(message, celebrate = false) {
+                let popup = document.createElement('div');
+                popup.className = 'fixed inset-0 flex items-center justify-center z-50';
+                popup.innerHTML = `
+                    <div class='bg-[#1e293b] text-white rounded-2xl shadow-2xl px-8 py-6 text-center relative'>
+                        <span class='absolute top-2 right-2 cursor-pointer text-gray-400 hover:text-white' id='close-popup'>&times;</span>
+                        <div class='text-2xl font-bold mb-2'>${message}</div>
+                        ${celebrate ? "<div class='text-4xl mb-2'>🎉🎊</div>" : ''}
+                    </div>
+                `;
+                document.body.appendChild(popup);
+                document.getElementById('close-popup').onclick = () => popup.remove();
+                setTimeout(() => { popup.remove(); }, 3000);
+            }
+
+            // Download simulation
+            function simulateDownload(name) {
+                showPopup(`Downloading ${name}...`);
+                setTimeout(() => {
+                    showPopup(`${name} downloaded successfully!`, true);
+                }, 2000);
+            }
+
+            // Claim simulation
+            function simulateClaim(offer) {
+                showPopup(`Congratulations! You claimed: ${offer}`, true);
+            }
+
+            const openModal = (appId) => {
+                const app = apps.find(a => a.id == appId);
+                if (!app) return;
+                
+                populateModal(app);
+                appModal.classList.remove('hidden');
+                setTimeout(() => {
+                    appModal.classList.add('opacity-100');
+                    modalContainer.classList.remove('scale-95');
+                }, 10);
+                // Add download button handler in modal
+                setTimeout(() => {
+                    const installBtn = modalContentWrapper.querySelector('button.w-full.bg-green-600');
+                    if (installBtn) {
+                        installBtn.onclick = () => simulateDownload(app.title);
+                    }
+                }, 50);
+            };
+
+            const closeModal = () => {
+                appModal.classList.remove('opacity-100');
+                modalContainer.classList.add('scale-95');
+                setTimeout(() => {
+                    appModal.classList.add('hidden');
+                }, 300);
+            };
+
+            // --- INITIALIZATION ---
+            function showSection(section) {
+                // Hide all main sections
+                featuredSection.style.display = 'none';
+                if (suggestedAppsContainer.parentElement) suggestedAppsContainer.parentElement.style.display = 'none';
+                if (governmentAppsContainer.parentElement) governmentAppsContainer.parentElement.style.display = 'none';
+                // Always show top menu containers
+                document.getElementById('top-menu').style.display = '';
+                document.getElementById('top-menu-mobile').style.display = '';
+
+                // Remove active from nav buttons
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('text-green-500'));
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.add('text-white'));
+
+    // Remove active from top menu buttons
+    document.querySelectorAll('.top-menu-btn').forEach(btn => btn.classList.remove('text-green-500'));
+    // Show both top menu containers
+    document.getElementById('top-menu').style.display = '';
+    document.getElementById('top-menu-mobile').style.display = '';
+
+    // Show relevant section and highlight button
+    if (section === 'apps' || section === 'for-you') {
+                    featuredSection.style.display = '';
+                    suggestedAppsContainer.parentElement.style.display = '';
+                    governmentAppsContainer.parentElement.style.display = '';
+                    // Show all suggested apps
+                    suggestedAppsContainer.innerHTML = apps.filter(a => a.isSuggested).map(createListCard).join('');
+                    governmentAppsContainer.innerHTML = apps.filter(a => a.isGovernment).map(createListCard).join('');
+                    // Add download handler for install buttons
+                    setTimeout(() => {
+                        document.querySelectorAll('#suggested-apps .app-card button').forEach(btn => {
+                            btn.onclick = (e) => {
+                                const card = e.target.closest('.app-card');
+                                const appId = card.dataset.appId;
+                                const app = apps.find(a => a.id == appId);
+                                if (app) simulateDownload(app.title);
+                            };
+                        });
+                    }, 50);
+                } else if (section === 'games') {
+                    featuredSection.style.display = 'none';
+                    suggestedAppsContainer.parentElement.style.display = '';
+                    governmentAppsContainer.parentElement.style.display = 'none';
+                    // Show some games with real images and improved boxes
+                    suggestedAppsContainer.innerHTML = [
+                        `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-2xl bg-gradient-to-r from-[#0f172a] to-[#1e293b] shadow-lg border border-gray-700'>
+                            <div class='flex items-center gap-4 flex-grow'>
+                                <img src='https://upload.wikimedia.org/wikipedia/en/3/3e/Subway_Surfers_icon.png' class='w-20 h-20 rounded-xl shadow-lg border-2 border-green-500' alt='Subway Surfers'>
+                                <div>
+                                    <h3 class='font-semibold text-white text-lg'>Subway Surfers</h3>
+                                    <p class='text-xs text-gray-400'>Kiloo</p>
+                                    <div class='text-xs text-gray-400'>Arcade • 4.5 ⭐</div>
+                                </div>
+                            </div>
+                            <button class='game-download bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-6 rounded-full flex-shrink-0 shadow'>Play</button>
+                        </div>`,
+                        `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-2xl bg-gradient-to-r from-[#0f172a] to-[#1e293b] shadow-lg border border-gray-700'>
+                            <div class='flex items-center gap-4 flex-grow'>
+                                <img src='https://upload.wikimedia.org/wikipedia/en/0/0e/Candy_Crush_Saga_icon.png' class='w-20 h-20 rounded-xl shadow-lg border-2 border-pink-400' alt='Candy Crush Saga'>
+                                <div>
+                                    <h3 class='font-semibold text-white text-lg'>Candy Crush Saga</h3>
+                                    <p class='text-xs text-gray-400'>King</p>
+                                    <div class='text-xs text-gray-400'>Puzzle • 4.6 ⭐</div>
+                                </div>
+                            </div>
+                            <button class='game-download bg-pink-500 hover:bg-pink-600 text-white text-sm font-semibold py-2 px-6 rounded-full flex-shrink-0 shadow'>Play</button>
+                        </div>`,
+                        `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-2xl bg-gradient-to-r from-[#0f172a] to-[#1e293b] shadow-lg border border-gray-700'>
+                            <div class='flex items-center gap-4 flex-grow'>
+                                <img src='https://play-lh.googleusercontent.com/1wQv2QGQ9Qw1pQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQwQw=w240-h480-rw' class='w-20 h-20 rounded-xl shadow-lg border-2 border-yellow-400' alt='Ludo King'>
+                                <div>
+                                    <h3 class='font-semibold text-white text-lg'>Ludo King</h3>
+                                    <p class='text-xs text-gray-400'>Gametion</p>
+                                    <div class='text-xs text-gray-400'>Board • 4.4 ⭐</div>
+                                </div>
+                            </div>
+                            <button class='game-download bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-semibold py-2 px-6 rounded-full flex-shrink-0 shadow'>Play</button>
+                        </div>`
+                    ].join('');
+                    // Add download handler for game buttons
+                    setTimeout(() => {
+                        document.querySelectorAll('.game-download').forEach(btn => {
+                            btn.onclick = (e) => {
+                                const card = e.target.closest('.app-card');
+                                const name = card.querySelector('h3').textContent;
+                                simulateDownload(name);
+                            };
+                        });
+                    }, 50);
+                } else if (section === 'search') {
+                    featuredSection.style.display = 'none';
+                    suggestedAppsContainer.parentElement.style.display = '';
+                    governmentAppsContainer.parentElement.style.display = 'none';
+                    suggestedAppsContainer.innerHTML = `<div class="flex items-center justify-center py-8"><input id='search-input' type='text' placeholder='Search apps...' class='px-4 py-2 rounded-lg w-1/2 text-black' /></div><div id='search-results'></div>`;
+                    document.getElementById('search-input').addEventListener('input', function() {
+                        const val = this.value.toLowerCase();
+                        let results = apps.filter(a => a.title.toLowerCase().includes(val) || a.description.toLowerCase().includes(val));
+                        // Add custom games for search
+                        if (["free fire","pubg","call of duty"].some(g => val.includes(g))) {
+                            const customGames = [
+                                { name: "Free Fire", img: "https://placehold.co/80x80/ef4444/ffffff?text=FF", genre: "Battle Royale", rating: "4.5" },
+                                { name: "PUBG Mobile", img: "https://placehold.co/80x80/6366f1/ffffff?text=PUBG", genre: "Battle Royale", rating: "4.6" },
+                                { name: "Call of Duty Mobile", img: "https://placehold.co/80x80/10b981/ffffff?text=COD", genre: "Shooter", rating: "4.7" }
+                            ];
+                            results = results.concat(customGames.map(g => ({
+                                custom: true,
+                                html: `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-xl bg-gray-900'>
+                                    <div class='flex items-center gap-4 flex-grow'>
+                                        <img src='${g.img}' class='w-16 h-16 rounded-xl' alt='${g.name}'>
+                                        <div>
+                                            <h3 class='font-semibold text-white'>${g.name}</h3>
+                                            <div class='text-xs text-gray-400'>${g.genre} • ${g.rating} ⭐</div>
+                                        </div>
+                                    </div>
+                                    <button class='game-download bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-4 rounded-full flex-shrink-0'>Download</button>
+                                </div>`
+                            })));
+                        }
+                        let html = results.length ? results.map(r => r.custom ? r.html : createListCard(r)).join('') : '<div class="text-center text-lg py-8">No results found.</div>';
+                        document.getElementById('search-results').innerHTML = html;
+                        lucide.createIcons();
+                        // Add download handler for custom games
+                        setTimeout(() => {
+                            document.querySelectorAll('#search-results .game-download').forEach(btn => {
+                                btn.onclick = (e) => {
+                                    const card = e.target.closest('.app-card');
+                                    const name = card.querySelector('h3').textContent;
+                                    showPopup(`Downloading ${name}...`);
+                                    setTimeout(() => {
+                                        showPopup(`${name} downloaded successfully!`, true);
+                                    }, 2000);
+                                };
+                            });
+                            document.querySelectorAll('#search-results .app-card').forEach(card => {
+                                card.addEventListener('click', (e) => {
+                                    const appId = card.dataset.appId;
+                                    if (appId) openModal(appId);
+                                });
+                            });
+                        }, 50);
+                    });
+                } else if (section === 'offers') {
+                    featuredSection.style.display = 'none';
+                    suggestedAppsContainer.parentElement.style.display = '';
+                    governmentAppsContainer.parentElement.style.display = 'none';
+                    // Show some offers
+                    suggestedAppsContainer.innerHTML = [
+                        `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-xl bg-gray-900'>
+                            <div>
+                                <h3 class='font-semibold text-white'>50% Off on Groceries</h3>
+                                <p class='text-xs text-gray-400'>Blinkit & Instamart</p>
+                                <div class='text-xs text-gray-400'>Limited time offer</div>
+                            </div>
+                            <button class='offer-claim bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-4 rounded-full flex-shrink-0'>Claim</button>
+                        </div>`,
+                        `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-xl bg-gray-900'>
+                            <div>
+                                <h3 class='font-semibold text-white'>Free Delivery</h3>
+                                <p class='text-xs text-gray-400'>Swiggy</p>
+                                <div class='text-xs text-gray-400'>On first order</div>
+                            </div>
+                            <button class='offer-claim bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-4 rounded-full flex-shrink-0'>Claim</button>
+                        </div>`
+                    ].join('');
+                    // Add claim handler for offer buttons
+                    setTimeout(() => {
+                        document.querySelectorAll('.offer-claim').forEach(btn => {
+                            btn.onclick = (e) => {
+                                const card = e.target.closest('.app-card');
+                                const offer = card.querySelector('h3').textContent;
+                                simulateClaim(offer);
+                            };
+                        });
+                    }, 50);
+                } else if (section === 'books') {
+                    featuredSection.style.display = 'none';
+                    suggestedAppsContainer.parentElement.style.display = '';
+                    governmentAppsContainer.parentElement.style.display = 'none';
+                    // Show some books with a 'Read' button
+                    suggestedAppsContainer.innerHTML = [
+                        `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-xl bg-gray-900'>
+                            <div class='flex items-center gap-4 flex-grow'>
+                                <img src='https://placehold.co/60x80/6366f1/ffffff?text=BK1' class='w-14 h-20 rounded-xl' alt='Book 1'>
+                                <div>
+                                    <h3 class='font-semibold text-white'>Atomic Habits</h3>
+                                    <p class='text-xs text-gray-400'>James Clear</p>
+                                    <div class='text-xs text-gray-400'>Self-help • 4.8 ⭐</div>
+                                </div>
+                            </div>
+                            <button class='book-read bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-4 rounded-full flex-shrink-0'>Read</button>
+                        </div>`,
+                        `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-xl bg-gray-900'>
+                            <div class='flex items-center gap-4 flex-grow'>
+                                <img src='https://placehold.co/60x80/22c55e/ffffff?text=BK2' class='w-14 h-20 rounded-xl' alt='Book 2'>
+                                <div>
+                                    <h3 class='font-semibold text-white'>The Alchemist</h3>
+                                    <p class='text-xs text-gray-400'>Paulo Coelho</p>
+                                    <div class='text-xs text-gray-400'>Fiction • 4.7 ⭐</div>
+                                </div>
+                            </div>
+                            <button class='book-read bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-4 rounded-full flex-shrink-0'>Read</button>
+                        </div>`,
+                        `<div class='app-card flex items-center justify-between gap-4 p-4 rounded-xl bg-gray-900'>
+                            <div class='flex items-center gap-4 flex-grow'>
+                                <img src='https://placehold.co/60x80/f59e0b/ffffff?text=BK3' class='w-14 h-20 rounded-xl' alt='Book 3'>
+                                <div>
+                                    <h3 class='font-semibold text-white'>Rich Dad Poor Dad</h3>
+                                    <p class='text-xs text-gray-400'>Robert Kiyosaki</p>
+                                    <div class='text-xs text-gray-400'>Finance • 4.6 ⭐</div>
+                                </div>
+                            </div>
+                            <button class='book-read bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-4 rounded-full flex-shrink-0'>Read</button>
+                        </div>`
+                    ].join('');
+                    // Add read handler for book buttons
+                    setTimeout(() => {
+                        document.querySelectorAll('.book-read').forEach(btn => {
+                            btn.onclick = (e) => {
+                                const card = e.target.closest('.app-card');
+                                const name = card.querySelector('h3').textContent;
+                                showPopup(`Opening ${name}...`);
+                            };
+                        });
+                    }, 50);
+                }
+
+                // Highlight active button
+                document.querySelectorAll(`[data-section='${section}']`).forEach(btn => btn.classList.add('text-green-500'));
+                document.querySelectorAll(`[data-section='${section}']`).forEach(btn => btn.classList.remove('text-white'));
+            }
+
+            // Initial render
+            const featuredApp = apps.find(a => a.isFeatured);
+            if (featuredApp) {
+                populateFeaturedSection(featuredApp);
+            }
+            // Ensure parent containers are visible on initial load
+            if (suggestedAppsContainer.parentElement) suggestedAppsContainer.parentElement.style.display = '';
+            if (governmentAppsContainer.parentElement) governmentAppsContainer.parentElement.style.display = '';
+            suggestedAppsContainer.innerHTML = apps.filter(a => a.isSuggested).map(createListCard).join('');
+            governmentAppsContainer.innerHTML = apps.filter(a => a.isGovernment).map(createListCard).join('');
+
+            document.querySelectorAll('.app-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const appId = e.currentTarget.dataset.appId;
+                    openModal(appId);
+                });
+            });
+
+        // User profile button event
+        document.querySelectorAll('img[alt="User Profile"]').forEach(img => {
+            img.addEventListener('click', showUserPopup);
+        });
+// Bell button event
+        document.querySelectorAll('i[data-lucide="bell"]').forEach(bell => {
+            bell.addEventListener('click', showBellPopup);
+        });
+
+            closeModalButton.addEventListener('click', closeModal);
+            appModal.addEventListener('click', (e) => {
+                if (e.target === appModal) {
+                    closeModal();
+                }
+            });
+
+            // Navigation and top menu event listeners
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    showSection(this.dataset.section);
+                });
+            });
+            // Attach to both desktop and mobile top menu buttons
+            document.querySelectorAll('#top-menu .top-menu-btn, #top-menu-mobile .top-menu-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    showSection(this.dataset.section);
+                });
+            });
+
+            // Default section
+            showSection('apps');
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
